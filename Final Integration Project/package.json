@@ -1,0 +1,15 @@
+{
+  "name": "final-integration-project",
+  "version": "1.0.0",
+  "description": "Smart Shop Assistant — AI assistant for a grocery store with USER and ADMIN roles",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.10.0",
+    "axios": "^1.22.0",
+    "dotenv": "^18.0.10"
+  }
+}
