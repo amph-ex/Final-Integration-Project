@@ -9,8 +9,14 @@ async function main() {
         dish: dishTitle
     }
 
-    // TODO: добавить обработку ошибок
-    console.log(await processUserRequest(userRequest));
+    try {
+        const answer = await processUserRequest(userRequest);
+        console.log("\n=== Ответ ассистента ===");
+        console.log(answer);
+    } catch (error) {
+        console.error(`[main] Ошибка: ${error.message}`);
+        process.exitCode = 1;
+    }
 }
 
 main();
