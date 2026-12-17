@@ -1,6 +1,8 @@
 
-import "dotenv/config";
+import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+
+dotenv.config({ path: new URL("../../.env", import.meta.url) });
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
