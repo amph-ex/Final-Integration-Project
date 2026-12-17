@@ -2,7 +2,7 @@ import { readFile } from "fs/promises";
 
 export async function getUserById(userId) {
   // Возвращает текст файла как string
-  const content = await readFile("../../database/users.json", "utf-8");
+  const content = await readFile(new URL("../../database/users.json", import.meta.url), "utf-8");
   const users = JSON.parse(content).users;
   const user = users.find(user => user.id === userId);
 
