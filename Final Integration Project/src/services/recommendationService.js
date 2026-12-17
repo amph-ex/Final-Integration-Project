@@ -4,7 +4,7 @@ import { createPrompt } from "../prompts/promptBuilder.js";
 import { getProducts } from "./productService.js";
 import { getIngredients } from "../repositories/recipeRepository.js";
 import { getUserById } from "../repositories/userRepository.js";
-import { askAI } from "./aiService.js";
+import { askAi } from "./aiService.js";
 
 const log = (step, data) =>
     data === undefined
@@ -31,7 +31,7 @@ export async function processUserRequest(userRequest) {
         const prompt = createPrompt(basePrompt, userRequest.dish, ingredients, products);
         log("промпт собран", `${prompt.length} символов`);
 
-        const aiResponse = await askAI(prompt);
+        const aiResponse = await askAi(prompt);
         log("ответ получен", `${aiResponse.length} символов`);
 
         return aiResponse;
