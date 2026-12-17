@@ -1,9 +1,17 @@
 import { readFile } from "fs/promises";
 
 export async function getUserById(userId) {
-    // Возвращает текст файла как string
-    const content = await readFile("../../database/users.json", "utf-8");
+  // Возвращает текст файла как string
+  const content = await readFile("../../database/users.json", "utf-8");
+  const users = JSON.parse(content).users;
+  const user = users.find(user => user.id === userId);
 
-    // TODO: Преобразовать текст в объект и вернуть user с заданном id
-    // В противном случае выкинуть Error
+  if (user) {
+    return user;
+  }
+
+  throw new Error("Пользователь не найден");
+
+  // TODO: Преобразовать текст в объект и вернуть user с заданном id
+  // В противном случае выкинуть Error
 }
