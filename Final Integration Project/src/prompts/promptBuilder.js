@@ -1,8 +1,9 @@
 export function createPrompt(basePrompt, dishTitle, mandatoryIngredients, products) {
-    // TODO: Вернуть итоговый промпт, который должен быть отправлен ИИ
-    // Промпт должен включать:
-    // - базовый промпт
-    // - название желаемого блюда
-    // - обязательные ингредиенты
-    // - cписок продуктов, имеющихся в продаже в магазине
-}
+        const productNames = products.map(product => product.title);
+    return `${basePrompt}
+Блюдо: ${dishTitle}
+Обязательные ингредиенты: ${mandatoryIngredients.join(", ")}
+Продукты в магазине: ${productNames.join(", ")}
+Учитывай, что названия продуктов могут быть на разных языках.
+Ответ предоставь на русском языке.`;
+    }
